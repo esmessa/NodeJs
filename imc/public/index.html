@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMC Pro Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <div class="container">
+        <div class="calculator-card">
+            <div class="card-header">
+                <h1>Calculadora de IMC</h1>
+                <p class="subtitle">Índice de Masa Corporal</p>
+            </div>
+            
+            <div class="input-group">
+                <label for="peso">Peso <span class="unit">(kg)</span></label>
+                <input type="number" id="peso" placeholder="70" step="0.1" min="0">
+            </div>
+
+            <div class="input-group">
+                <label for="altura">Altura <span class="unit">(m)</span></label>
+                <input type="number" id="altura" placeholder="1.75" step="0.01" min="0">
+            </div>
+
+            <div class="button-group">
+                <button id="calcular" class="btn btn-primary">Calcular</button>
+                <button id="limpiar" class="btn btn-secondary">Limpiar</button>
+            </div>
+
+            <div class="result-container">
+                <div class="result-group">
+                    <label>Tu IMC</label>
+                    <div class="result-value" id="resultado">---</div>
+                </div>
+                <div id="categoria" class="category-badge"></div>
+            </div>
+
+            <div class="info-text">
+                <p>El IMC es un indicador simple de la relación entre el peso y la altura.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

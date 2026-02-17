@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor MXN/USD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <div class="container">
+        <div class="calculator-card">
+            <div class="card-header">
+                <h1>Conversor MXN / USD</h1>
+                <p class="subtitle">Pesos Mexicanos a Dólares y viceversa</p>
+                <div class="exchange-rate-badge" id="tipoCambioDisplay">
+                    Tipo de cambio: $17.10 MXN/USD
+                </div>
+            </div>
+            
+            <div class="converter-tabs">
+                <button id="tabMXN" class="tab-btn active">MXN → USD</button>
+                <button id="tabUSD" class="tab-btn">USD → MXN</button>
+            </div>
+
+            <div class="input-group">
+                <label for="cantidad" id="labelCantidad">Cantidad en Pesos Mexicanos</label>
+                <input type="number" id="cantidad" placeholder="1000" step="0.01" min="0">
+            </div>
+
+            <div class="result-container">
+                <div class="result-group">
+                    <label id="labelResultado">Dólares</label>
+                    <div class="result-value" id="resultado">---</div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button id="convertir" class="btn btn-primary">Convertir</button>
+                <button id="limpiar" class="btn btn-secondary">Limpiar</button>
+                <button id="actualizarTipoCambio" class="btn btn-info">Actualizar Tipo de Cambio</button>
+            </div>
+
+            <div class="info-text">
+                <p>Tipo de cambio actualizado: <span id="tipoCambioValor">20.50</span> MXN/USD</p>
+                <p class="small-text">Los valores son aproximados y pueden variar</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

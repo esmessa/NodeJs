@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calificaciones</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <h1 class="main-title">Calificaciones</h1>
+
+            <div class="name-section">
+                <label for="nombre" class="label">Nombre</label>
+                <input type="text" id="nombre" class="input-field" placeholder="Ingresa tu nombre">
+            </div>
+
+            <div class="units-section">
+                <div class="unit-card">
+                    <span class="unit-title">Unidad 1</span>
+                    <input type="number" id="unidad1" min="0" max="100">
+                </div>
+                <div class="unit-card">
+                    <span class="unit-title">Unidad 2</span>
+                    <input type="number" id="unidad2" min="0" max="100">
+                </div>
+                <div class="unit-card">
+                    <span class="unit-title">Unidad 3</span>
+                    <input type="number" id="unidad3" min="0" max="100">
+                </div>
+            </div>
+
+        <div class="buttons">
+            <button id="btnCalcular">CALCULAR PROMEDIO 📊</button>
+            <button id="btnReset">REFRESCAR 🔄</button>
+        </div>
+
+
+            <div class="results-section">
+                <div class="result-item">
+                    <span>Promedio:</span>
+                    <span id="promedio">-</span>
+                </div>
+                <div class="result-item">
+                    <span>Estatus:</span>
+                    <span id="estatus">-</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

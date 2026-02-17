@@ -1,0 +1,412 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    position: relative;
+    background: #000;
+}
+
+/* Imagen de fondo con overlay oscuro */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('gym.jpeg') no-repeat center center/cover;
+    filter: brightness(0.4);
+    z-index: -1;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.calculator-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 40px;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.card-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a1a;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+/* Exchange Rate Badge - Nuevo estilo para el conversor */
+.exchange-rate-badge {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 100px;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    display: inline-block;
+    width: auto;
+    min-width: 250px;
+}
+
+/* Tabs para conversor */
+.converter-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    justify-content: center;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #f3f4f6;
+    color: #4b5563;
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 1px solid #e5e7eb;
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: white;
+    border: 1px solid transparent;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+}
+
+.tab-btn:hover:not(.active) {
+    background: #e5e7eb;
+    transform: translateY(-2px);
+}
+
+.input-group {
+    margin-bottom: 24px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 14px;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.unit {
+    color: #999;
+    font-weight: 400;
+    font-size: 12px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    outline: none;
+    transition: all 0.3s ease;
+    background: white;
+    font-family: 'Inter', sans-serif;
+}
+
+.input-group input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+.input-group input::placeholder {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.button-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.btn {
+    padding: 14px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: white;
+    box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px -1px rgba(37, 99, 235, 0.4);
+}
+
+.btn-secondary {
+    background: #f3f4f6;
+    color: #4b5563;
+    border: 1px solid #e5e7eb;
+}
+
+.btn-secondary:hover {
+    background: #e5e7eb;
+    transform: translateY(-2px);
+}
+
+/* Botón de info para actualizar tipo de cambio */
+.btn-info {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    color: white;
+    grid-column: span 2;
+    margin-top: 0;
+}
+
+.btn-info:hover {
+    background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3);
+}
+
+.result-container {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-radius: 16px;
+    padding: 30px 24px;
+    margin-bottom: 24px;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.result-group {
+    text-align: center;
+}
+
+.result-group label {
+    display: block;
+    font-size: 14px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.result-value {
+    font-size: 56px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.category-badge {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 100px;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    margin-top: 15px;
+}
+
+/* Info text mejorado para el conversor */
+.info-text {
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.6;
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.info-text p {
+    margin: 5px 0;
+}
+
+.info-text .small-text {
+    font-size: 11px;
+    color: #94a3b8;
+    font-style: italic;
+}
+
+#tipoCambioValor {
+    font-weight: 700;
+    color: #2563eb;
+    background: white;
+    padding: 2px 8px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+/* Categorías de IMC (mantenidas por compatibilidad) */
+.category-badge[data-category="bajo"] {
+    color: #f97316;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+}
+
+.category-badge[data-category="normal"] {
+    color: #22c55e;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+}
+
+.category-badge[data-category="sobrepeso"] {
+    color: #eab308;
+    background: #fefce8;
+    border: 1px solid #fef08a;
+}
+
+.category-badge[data-category="obesidad"] {
+    color: #ef4444;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .calculator-card {
+        padding: 30px 20px;
+    }
+    
+    .result-value {
+        font-size: 42px;
+    }
+    
+    .button-group {
+        grid-template-columns: 1fr;
+    }
+    
+    .btn-info {
+        grid-column: span 1;
+    }
+    
+    .exchange-rate-badge {
+        font-size: 0.9rem;
+        padding: 10px 15px;
+        min-width: auto;
+        width: 100%;
+    }
+    
+    .converter-tabs {
+        flex-direction: column;
+    }
+}
+
+/* Animación para el resultado */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.result-container {
+    animation: fadeInUp 0.5s ease;
+}
+
+/* Estilo para el hover de los tabs */
+.tab-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.tab-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s;
+}
+
+.tab-btn:active::after {
+    width: 200px;
+    height: 200px;
+}
+
+/* Mejora visual para los badges */
+.exchange-rate-badge {
+    position: relative;
+    overflow: hidden;
+}
+
+.exchange-rate-badge::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.exchange-rate-badge:hover::before {
+    left: 100%;
+}
